@@ -127,15 +127,17 @@ Tools: `queue_status`, `delay_risk` (Monte Carlo), `recommend_licenses` (30-day 
 - The default front end is an offline keyword router.
 - `--llm` switches to Claude with tool use. This needs the `anthropic` package and an API key. The tool loop is unit-tested with a stand-in client.
 
-### 6. Dashboard
+### 6. Dashboard and web app
 `python -m opcsim.report` writes `results/report.html`, a self-contained page with every chart and table above.
+
+`python -m opcsim.webapp` serves the dashboard at `/` and the assistant at `/assistant` (JSON at `/api/ask?q=...`). It uses only the standard library and is deployed on Render from the `Dockerfile`. Set `APP_PASSWORD` to put every page except `/api/health` behind a password. The web assistant schedules with EDF by default (`ASSISTANT_SCHEDULER=MILP` to change), because the MILP look-ahead takes minutes on a small instance.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/suyanzan/opc-capacity-planner && cd opc-capacity-planner
 pip install -r requirements.txt
-python -m pytest                      # 15 tests, ~2 s
+python -m pytest                      # 17 tests, ~3 s
 python -m opcsim.experiments          # full run: ~15 min on 2 cores (add --quick for a 3-minute smoke run)
 python -m opcsim.report               # figures + results/report.html
 ```
@@ -183,6 +185,7 @@ opcsim/
   experiments.py     every experiment -> results/
   report.py          figures + HTML dashboard
   assistant.py       natural-language assistant (router or Claude tool use)
-tests/               15 unit tests
+  webapp.py          dashboard + assistant over HTTP (standard library)
+tests/               17 unit tests
 results/             outputs (CSV, JSON, figures, report.html)
 ```

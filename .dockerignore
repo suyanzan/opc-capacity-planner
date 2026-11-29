@@ -1,0 +1,5 @@
+.git
+**/__pycache__
+.pytest_cache
+results/runtime_model.pkl
+results/simulation_runs.csv
