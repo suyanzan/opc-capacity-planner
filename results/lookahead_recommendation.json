@@ -1,0 +1,21 @@
+{
+ "now_h": 488,
+ "queue_size": 7,
+ "surge": "x1.3 arrivals on days 8-17 of the next 30",
+ "recommendation": {
+  "EDF": {
+   "min_cost_licenses": 4400,
+   "min_cost": 149196.18881514872,
+   "on_time_at_min_cost": 0.9759387034049484,
+   "target_on_time": 0.95,
+   "licenses_for_target": 4200
+  },
+  "MILP": {
+   "min_cost_licenses": 4600,
+   "min_cost": 162280.30957697192,
+   "on_time_at_min_cost": 0.9882263092811641,
+   "target_on_time": 0.95,
+   "licenses_for_target": 3600
+  }
+ }
+}

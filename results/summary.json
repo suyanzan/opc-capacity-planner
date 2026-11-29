@@ -1,0 +1,391 @@
+{
+ "comparison": [
+  {
+   "method": "FIFO",
+   "on_time_rate": 0.9133215406719316,
+   "weighted_on_time_rate": 0.8547683892130713,
+   "hot_on_time_rate": 0.6500854322246264,
+   "n_late": 21.266666666666666,
+   "total_tardiness_h": 261.6350140329174,
+   "utilization": 0.8253157915811697,
+   "decision_ms_mean": 0.002374499795021069,
+   "total_cost": 208149.0935444245
+  },
+  {
+   "method": "EDF",
+   "on_time_rate": 0.9582476953500911,
+   "weighted_on_time_rate": 0.95036399969999,
+   "hot_on_time_rate": 0.9228146429533646,
+   "n_late": 10.233333333333333,
+   "total_tardiness_h": 90.7577173897937,
+   "utilization": 0.8252373025223948,
+   "decision_ms_mean": 0.0025922314458830336,
+   "total_cost": 148796.14823596427
+  },
+  {
+   "method": "MILP",
+   "on_time_rate": 0.9816468472393258,
+   "weighted_on_time_rate": 0.9714534698969138,
+   "hot_on_time_rate": 0.9366641444775757,
+   "n_late": 4.466666666666667,
+   "total_tardiness_h": 490.6568699747407,
+   "utilization": 0.8213390219277056,
+   "decision_ms_mean": 1.9913226721719754,
+   "total_cost": 164737.71902142538
+  },
+  {
+   "method": "MILP-rescue24",
+   "on_time_rate": 0.9736764836726614,
+   "weighted_on_time_rate": 0.963507521425829,
+   "hot_on_time_rate": 0.9289034394203591,
+   "n_late": 6.4,
+   "total_tardiness_h": 243.60118025380646,
+   "utilization": 0.8223943689792957,
+   "decision_ms_mean": 2.124026857834433,
+   "total_cost": 151740.35856173642
+  },
+  {
+   "method": "RL",
+   "on_time_rate": 0.9693992302407916,
+   "weighted_on_time_rate": 0.964969294361154,
+   "hot_on_time_rate": 0.950603550484376,
+   "n_late": 7.466666666666667,
+   "total_tardiness_h": 154.57835710829355,
+   "utilization": 0.8229352868738453,
+   "decision_ms_mean": 0.01471626224910127,
+   "total_cost": 143535.67052383965
+  }
+ ],
+ "paired_vs_edf": {
+  "FIFO": {
+   "on_time_diff_pp": -4.492615467815962,
+   "on_time_ci95_pp": 0.9691508767940723,
+   "tardiness_diff_h": 170.8772966431237,
+   "tardiness_ci95_h": 53.438531901917,
+   "seeds_better": 0,
+   "seeds_worse": 30,
+   "n": 30
+  },
+  "MILP": {
+   "on_time_diff_pp": 2.339915188923468,
+   "on_time_ci95_pp": 1.675210976371417,
+   "tardiness_diff_h": 399.899152584947,
+   "tardiness_ci95_h": 119.97069354708238,
+   "seeds_better": 12,
+   "seeds_worse": 10,
+   "n": 30
+  },
+  "MILP-rescue24": {
+   "on_time_diff_pp": 1.5428788322570153,
+   "on_time_ci95_pp": 1.3157397060016163,
+   "tardiness_diff_h": 152.84346286401276,
+   "tardiness_ci95_h": 46.909678224229175,
+   "seeds_better": 9,
+   "seeds_worse": 10,
+   "n": 30
+  },
+  "RL": {
+   "on_time_diff_pp": 1.1151534890700427,
+   "on_time_ci95_pp": 1.0069371665370423,
+   "tardiness_diff_h": 63.820639718499855,
+   "tardiness_ci95_h": 25.772237701104753,
+   "seeds_better": 9,
+   "seeds_worse": 11,
+   "n": 30
+  }
+ },
+ "milp_solver": {
+  "solve_s_mean": 0.004657462787403601,
+  "solve_s_max": 0.33726538799965056,
+  "solves_per_month": 283.2,
+  "not_optimal_solves": 0
+ },
+ "robustness": [
+  {
+   "prediction": "model",
+   "EDF": 0.9582476953500911,
+   "MILP": 0.9816468472393258,
+   "RL": 0.9693992302407916
+  },
+  {
+   "prediction": "oracle",
+   "EDF": 0.9614930904388003,
+   "MILP": 0.9840786337548338,
+   "RL": 0.9733175311515043
+  },
+  {
+   "prediction": "rule_of_thumb",
+   "EDF": 0.9571206916800017,
+   "MILP": 0.9777268364874151,
+   "RL": 0.9615058696030533
+  },
+  {
+   "prediction": "uniform \u00b110%",
+   "EDF": 0.959423897647352,
+   "MILP": 0.9843597361878887,
+   "RL": 0.9721457255799442
+  },
+  {
+   "prediction": "uniform \u00b120%",
+   "EDF": 0.9596964044995553,
+   "MILP": 0.9839812590299267,
+   "RL": 0.9710508407860279
+  },
+  {
+   "prediction": "uniform \u00b130%",
+   "EDF": 0.9583480581921809,
+   "MILP": 0.9830372684089179,
+   "RL": 0.9677998994423601
+  }
+ ],
+ "capacity_curve": [
+  {
+   "method": "EDF",
+   "licenses": 3200,
+   "on_time_rate": 0.5964818500275514,
+   "total_tardiness_h": 3026.7172078074236,
+   "total_cost": 422839.2219855726,
+   "utilization": 0.9117965141444173
+  },
+  {
+   "method": "EDF",
+   "licenses": 3400,
+   "on_time_rate": 0.7792819512112455,
+   "total_tardiness_h": 1050.6040441269865,
+   "total_cost": 262545.1263159,
+   "utilization": 0.8911587964310351
+  },
+  {
+   "method": "EDF",
+   "licenses": 3600,
+   "on_time_rate": 0.9021834536539006,
+   "total_tardiness_h": 295.0575911884223,
+   "total_cost": 178947.967387483,
+   "utilization": 0.8610792427566022
+  },
+  {
+   "method": "EDF",
+   "licenses": 3800,
+   "on_time_rate": 0.9582476953500911,
+   "total_tardiness_h": 90.7577173897937,
+   "total_cost": 148796.14823596427,
+   "utilization": 0.8252373025223948
+  },
+  {
+   "method": "EDF",
+   "licenses": 4000,
+   "on_time_rate": 0.9808030523278638,
+   "total_tardiness_h": 34.37502728729605,
+   "total_cost": 141705.6504061117,
+   "utilization": 0.790460992304764
+  },
+  {
+   "method": "EDF",
+   "licenses": 4200,
+   "on_time_rate": 0.9879347064680511,
+   "total_tardiness_h": 21.893106736325667,
+   "total_cost": 143889.8821316222,
+   "utilization": 0.7563888233951085
+  },
+  {
+   "method": "EDF",
+   "licenses": 4400,
+   "on_time_rate": 0.9899411864049019,
+   "total_tardiness_h": 18.73223082256688,
+   "total_cost": 148343.29966230763,
+   "utilization": 0.7240080671801884
+  },
+  {
+   "method": "EDF",
+   "licenses": 4600,
+   "on_time_rate": 0.99060298344094,
+   "total_tardiness_h": 17.1201887969571,
+   "total_cost": 154026.597068206,
+   "utilization": 0.6942993371209155
+  },
+  {
+   "method": "EDF",
+   "licenses": 4800,
+   "on_time_rate": 0.990744226378793,
+   "total_tardiness_h": 15.839698675307686,
+   "total_cost": 159736.47836455653,
+   "utilization": 0.6661111115093341
+  },
+  {
+   "method": "MILP",
+   "licenses": 3200,
+   "on_time_rate": 0.9518979274165552,
+   "total_tardiness_h": 3252.97398627998,
+   "total_cost": 279352.7461490563,
+   "utilization": 0.9059531882955361
+  },
+  {
+   "method": "MILP",
+   "licenses": 3400,
+   "on_time_rate": 0.9652565783457702,
+   "total_tardiness_h": 1749.4969726435586,
+   "total_cost": 218176.69842376438,
+   "utilization": 0.8844482403352409
+  },
+  {
+   "method": "MILP",
+   "licenses": 3600,
+   "on_time_rate": 0.9766783937995094,
+   "total_tardiness_h": 858.7783213510771,
+   "total_cost": 179244.03395739527,
+   "utilization": 0.8555545573952397
+  },
+  {
+   "method": "MILP",
+   "licenses": 3800,
+   "on_time_rate": 0.9816468472393258,
+   "total_tardiness_h": 490.6568699747407,
+   "total_cost": 164737.71902142538,
+   "utilization": 0.8213390219277056
+  },
+  {
+   "method": "MILP",
+   "licenses": 4000,
+   "on_time_rate": 0.9848690685196456,
+   "total_tardiness_h": 304.86021608355736,
+   "total_cost": 158344.31200434643,
+   "utilization": 0.7883610902981442
+  },
+  {
+   "method": "MILP",
+   "licenses": 4200,
+   "on_time_rate": 0.98790479143244,
+   "total_tardiness_h": 195.51309472394934,
+   "total_cost": 156789.93716728824,
+   "utilization": 0.7541050822389028
+  },
+  {
+   "method": "MILP",
+   "licenses": 4400,
+   "on_time_rate": 0.9884471343999716,
+   "total_tardiness_h": 149.4784240188665,
+   "total_cost": 159519.90086762168,
+   "utilization": 0.7224270727081561
+  },
+  {
+   "method": "MILP",
+   "licenses": 4600,
+   "on_time_rate": 0.9889762658449778,
+   "total_tardiness_h": 115.30189827476762,
+   "total_cost": 162631.36157040636,
+   "utilization": 0.692542907654545
+  },
+  {
+   "method": "MILP",
+   "licenses": 4800,
+   "on_time_rate": 0.9895061731544319,
+   "total_tardiness_h": 89.97763949447496,
+   "total_cost": 166630.80300349352,
+   "utilization": 0.6644343167886645
+  },
+  {
+   "method": "RL",
+   "licenses": 3200,
+   "on_time_rate": 0.7156933799305325,
+   "total_tardiness_h": 2968.8078099724944,
+   "total_cost": 323598.4147986401,
+   "utilization": 0.9098045431366136
+  },
+  {
+   "method": "RL",
+   "licenses": 3400,
+   "on_time_rate": 0.8573361512756569,
+   "total_tardiness_h": 1089.258394778076,
+   "total_cost": 206478.6686922758,
+   "utilization": 0.8880174219029598
+  },
+  {
+   "method": "RL",
+   "licenses": 3600,
+   "on_time_rate": 0.9403852357620184,
+   "total_tardiness_h": 368.4221008871461,
+   "total_cost": 155234.23067053859,
+   "utilization": 0.8580255836664871
+  },
+  {
+   "method": "RL",
+   "licenses": 3800,
+   "on_time_rate": 0.9693992302407916,
+   "total_tardiness_h": 154.57835710829355,
+   "total_cost": 143535.67052383965,
+   "utilization": 0.8229352868738453
+  },
+  {
+   "method": "RL",
+   "licenses": 4000,
+   "on_time_rate": 0.9813613614688104,
+   "total_tardiness_h": 72.92272786173764,
+   "total_cost": 142185.8579068161,
+   "utilization": 0.7871207490218937
+  },
+  {
+   "method": "RL",
+   "licenses": 4200,
+   "on_time_rate": 0.9858280484276414,
+   "total_tardiness_h": 44.75480854352517,
+   "total_cost": 145059.88366060302,
+   "utilization": 0.7538570366801144
+  },
+  {
+   "method": "RL",
+   "licenses": 4400,
+   "on_time_rate": 0.9889648398489652,
+   "total_tardiness_h": 32.93526783860789,
+   "total_cost": 149415.5221061222,
+   "utilization": 0.721859349361227
+  },
+  {
+   "method": "RL",
+   "licenses": 4600,
+   "on_time_rate": 0.9893843265526298,
+   "total_tardiness_h": 26.790245918024773,
+   "total_cost": 155075.3594485047,
+   "utilization": 0.6920894664739519
+  },
+  {
+   "method": "RL",
+   "licenses": 4800,
+   "on_time_rate": 0.9904347879602688,
+   "total_tardiness_h": 21.913126926398117,
+   "total_cost": 160181.19321208922,
+   "utilization": 0.6643555356460288
+  }
+ ],
+ "min_cost_licenses": {
+  "EDF": {
+   "licenses": 4000,
+   "on_time_rate": 0.9808030523278638,
+   "total_cost": 141705.6504061117
+  },
+  "MILP": {
+   "licenses": 4200,
+   "on_time_rate": 0.98790479143244,
+   "total_cost": 156789.93716728824
+  },
+  "RL": {
+   "licenses": 4000,
+   "on_time_rate": 0.9813613614688104,
+   "total_cost": 142185.8579068161
+  }
+ },
+ "dev_cost": {
+  "EDF": {
+   "lines_of_code": 5,
+   "train_s": 0
+  },
+  "MILP": {
+   "lines_of_code": 112,
+   "train_s": 0
+  },
+  "RL": {
+   "lines_of_code": 143,
+   "train_s": 80
+  }
+ },
+ "n_eval_seeds": 30
+}

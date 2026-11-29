@@ -1,0 +1,13 @@
+[project]
+name = "opc-capacity-planner"
+version = "0.1.0"
+description = "Runtime prediction, deadline scheduling (EDF / MILP / RL) and license capacity planning for OPC compute"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy>=1.11", "scikit-learn", "matplotlib"]
+
+[project.optional-dependencies]
+llm = ["anthropic"]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["opcsim", "opcsim.schedulers"]

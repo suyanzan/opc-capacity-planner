@@ -1,0 +1,14 @@
+{
+ "n_test": 1000,
+ "mape_model": 0.1633238172556335,
+ "mape_rule_of_thumb": 0.6146855980138991,
+ "median_ape_model": 0.14017621107650036,
+ "p10_p90_coverage": 0.792,
+ "feature_importance": {
+  "is_L22": 0.08715358276840654,
+  "layers": 0.10261514405750057,
+  "die_area_mm2": 1.1493239333445822,
+  "pattern_density": 0.07764608652121403,
+  "is_advanced": 0.22923769386217813
+ }
+}
